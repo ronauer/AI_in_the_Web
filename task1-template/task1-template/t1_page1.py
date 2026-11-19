@@ -104,19 +104,19 @@ if st.session_state["word"] is not None:
     st.info(f"The word has {lenght_word} letters.")
     hide_buttons()
 
-with st.form("word_form"):
-    guess = st.text_input("Guess the word!", max_chars = lenght_word)   # creates limited input
-    submitted = st.form_submit_button("Submit")  
+if guess :=st.chat_input("Guess the word!"):
+#    guess = st.chat_input()   # creates limited input
+#    submitted = st.form_submit_button("Submit")  
 
 
-st.info(st.session_state["my_message"])  # prints hint if available
+# st.info(st.session_state["my_message"])  # prints hint if available
 
-if submitted:
+if guess is not None: 
     try:
         st.write(f"You submitted: {guess}")
         # Run your calculation or other action here.
         if guess == st.session_state['word'] or guess == "42":  # win if word or 42
-            st.success("Yeah! You did it")
+            st.chat_message("Yeah! You did it")
             st.balloons()
             time.sleep(1.7)  # wait for 2 restarting
             st.session_state["guessing_stats"] = st.session_state["amount_of_guessing"]  
@@ -137,7 +137,7 @@ if submitted:
             st.rerun() #stars again after a win, so that the user can choose a new level
 
         else:
-            st.error("Oh no. The word is wrong.")  
+            st.chat_message("Oh no. The word is wrong.")  
             st.session_state["amount_of_guessing"] += 1   # amount of guesses increases
             word = st.session_state['word']  # safe word which is needed to guess
             if st.session_state['amount_of_guessing']%3==0 and st.session_state['amount_of_guessing']//3 < len(word):   # after 3 guesses: hint
@@ -149,10 +149,10 @@ if submitted:
                                     f"Here is the whole word {first_letters}")
                 st.session_state["letter_index"] += 1 
             elif st.session_state['amount_of_guessing']//3  >= len(word):  # before whole word is printed, stop and lose
-                st.info(f"Debug info: The word is {st.session_state['word']}")
+                st.chat_message(f"Debug info: The word is {st.session_state['word']}")
 
     except (ValueError, NameError, TypeError):  # catches errors if an user submits a number or a special character
-        st.info("You have to select your level first!")
+        st.chat_message("You have to select your level first!")
 
 st.subheader("Ask AI for hints!")
 st.caption("You can simply ask AI for hints or yes/no questions. Each question will reduce 15 points.")
